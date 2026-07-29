@@ -3,7 +3,7 @@ import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import 'svg2pdf.js';
 import { IesStore } from '../../stores/ies.store';
-import { calculateTotalLumens, calculateEfficacy } from '../../utils/lumens.helpers';
+import { calculateEfficacy, calculateTotalLumens } from '../../utils/lumens.helpers';
 
 @Injectable({ providedIn: 'root' })
 export class PdfExportService {
@@ -25,7 +25,12 @@ export class PdfExportService {
     doc.setFontSize(10);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(100);
-    doc.text(`Generated on ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`, pageWidth / 2, y, { align: 'center' });
+    doc.text(
+      `Generated on ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`,
+      pageWidth / 2,
+      y,
+      { align: 'center' },
+    );
     y += 12;
 
     doc.setTextColor(0);
@@ -49,7 +54,10 @@ export class PdfExportService {
 
     const totalLumens = calculateTotalLumens(iesFile);
     const efficacy = calculateEfficacy(iesFile);
-    metadataRows.push(['Total Lumens', totalLumens !== null ? `${Math.round(totalLumens)} lm` : 'N/A']);
+    metadataRows.push([
+      'Total Lumens',
+      totalLumens !== null ? `${Math.round(totalLumens)} lm` : 'N/A',
+    ]);
     metadataRows.push(['Efficacy', efficacy !== null ? `${efficacy.toFixed(1)} lm/W` : 'N/A']);
 
     autoTable(doc, {
@@ -77,8 +85,14 @@ export class PdfExportService {
     const metricsRows: [string, string][] = [
       ['Selected Angle', `C ${metrics.selectedAngle}\u00B0`],
       ['Peak Candela', `${Math.round(metrics.peakCandela)} cd @ ${metrics.peakAngle}\u00B0`],
-      ['Beam Angle (50%)', `${metrics.beamAngle.total}\u00B0 (Left: ${metrics.beamAngle.left}\u00B0, Right: ${metrics.beamAngle.right}\u00B0)`],
-      ['Field Angle (10%)', `${metrics.fieldAngle.total}\u00B0 (Left: ${metrics.fieldAngle.left}\u00B0, Right: ${metrics.fieldAngle.right}\u00B0)`],
+      [
+        'Beam Angle (50%)',
+        `${metrics.beamAngle.total}\u00B0 (Left: ${metrics.beamAngle.left}\u00B0, Right: ${metrics.beamAngle.right}\u00B0)`,
+      ],
+      [
+        'Field Angle (10%)',
+        `${metrics.fieldAngle.total}\u00B0 (Left: ${metrics.fieldAngle.left}\u00B0, Right: ${metrics.fieldAngle.right}\u00B0)`,
+      ],
     ];
 
     autoTable(doc, {
@@ -139,6 +153,11 @@ export class PdfExportService {
         const clonedSvg = svgElement.cloneNode(true) as SVGSVGElement;
         clonedSvg.setAttribute('width', String(svgWidth));
         clonedSvg.setAttribute('height', String(svgHeight));
+
+        const texts = clonedSvg.querySelectorAll('text');
+        for (const t of texts) {
+          t.style.fontSize = '8px';
+        }
 
         await doc.svg(clonedSvg, {
           x: svgX,
