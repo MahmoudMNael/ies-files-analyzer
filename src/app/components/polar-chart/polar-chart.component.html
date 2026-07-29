@@ -1,0 +1,53 @@
+<div class="border border-red-200 rounded-lg p-6">
+  <div class="flex items-center gap-2 mb-4">
+    <svg class="w-5 h-5 text-red-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" stroke-width="2" fill="none" />
+      <circle cx="12" cy="12" r="3" stroke-width="2" fill="none" />
+    </svg>
+    <div>
+      <h2 class="text-lg font-semibold text-gray-900">Horizontal Candela Polar Distribution</h2>
+      <p class="text-sm text-gray-500">Intensity curve for selected C-plane ({{ selectedAngle() }}&#176;)</p>
+    </div>
+  </div>
+
+  <div class="flex justify-center">
+    <svg [attr.viewBox]="viewBox()" class="w-full max-w-md" role="img" aria-label="Polar candela distribution chart">
+      @for (circle of gridCircles(); track circle.label) {
+        <circle [attr.cx]="cx()" [attr.cy]="cy()" [attr.r]="circle.r" fill="none" stroke="#e5e7eb" stroke-width="1" />
+        <text [attr.x]="cx() + circle.r + 4" [attr.y]="cy() + 4" class="text-[9px] fill-gray-400">{{ circle.label }}</text>
+      }
+
+      @for (line of radialLines(); track line.label) {
+        <line [attr.x1]="line.x1" [attr.y1]="line.y1" [attr.x2]="line.x2" [attr.y2]="line.y2" stroke="#f3f4f6" stroke-width="1" />
+        <text [attr.x]="line.labelX" [attr.y]="line.labelY" text-anchor="middle" class="text-[8px] fill-gray-400">{{ line.label }}</text>
+      }
+
+      @if (primaryFillPath()) {
+        <path [attr.d]="primaryFillPath()" fill="#991b1b" fill-opacity="0.15" stroke="none" />
+      }
+      @if (primaryPath()) {
+        <path [attr.d]="primaryPath()" fill="none" stroke="#991b1b" stroke-width="2" />
+      }
+
+      @if (showSymmetric() && symmetricFillPath()) {
+        <path [attr.d]="symmetricFillPath()" fill="#6b7280" fill-opacity="0.1" stroke="none" />
+      }
+      @if (showSymmetric() && symmetricPath()) {
+        <path [attr.d]="symmetricPath()" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6,3" />
+      }
+    </svg>
+  </div>
+
+  <div class="flex justify-center gap-6 mt-4">
+    <div class="flex items-center gap-2">
+      <span class="w-3 h-3 rounded-full bg-red-900"></span>
+      <span class="text-sm text-gray-600">C {{ selectedAngle() }}&#176;</span>
+    </div>
+    @if (showSymmetric()) {
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-gray-500"></span>
+        <span class="text-sm text-gray-600">C {{ oppositeAngle() }}&#176;</span>
+      </div>
+    }
+  </div>
+</div>

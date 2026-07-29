@@ -1,0 +1,45 @@
+<div class="border border-red-200 rounded-lg p-6">
+  <div class="flex items-center gap-2 mb-4">
+    <svg class="w-5 h-5 text-red-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+    </svg>
+    <h2 class="text-lg font-semibold text-gray-900 uppercase text-sm tracking-wide">Active C-Plane Metrics</h2>
+  </div>
+
+  @if (m(); as mVal) {
+    <div class="space-y-3">
+      <div class="flex justify-between items-center">
+        <span class="text-sm text-gray-600">Selected Angle</span>
+        <span class="text-sm font-bold text-gray-900">C {{ mVal.selectedAngle }}&#176;</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="text-sm text-gray-600">Peak Candela</span>
+        <span class="text-sm font-bold text-red-800">{{ mVal.peakCandela | number:'1.0-0' }} cd @ {{ mVal.peakAngle }}&#176;</span>
+      </div>
+
+      <div class="h-px bg-gray-200 my-1"></div>
+
+      <div>
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-sm text-gray-600">Beam Angle (50%)</span>
+          <span class="text-sm font-bold text-gray-900">{{ mVal.beamAngle.total }}&#176;</span>
+        </div>
+        <div class="flex gap-4 text-xs text-gray-500 pl-2">
+          <span>Left: {{ mVal.beamAngle.left }}&#176;</span>
+          <span>Right: {{ mVal.beamAngle.right }}&#176;</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-sm text-gray-600">Field Angle (10%)</span>
+          <span class="text-sm font-bold text-gray-900">{{ mVal.fieldAngle.total }}&#176;</span>
+        </div>
+        <div class="flex gap-4 text-xs text-gray-500 pl-2">
+          <span>Left: {{ mVal.fieldAngle.left }}&#176;</span>
+          <span>Right: {{ mVal.fieldAngle.right }}&#176;</span>
+        </div>
+      </div>
+    </div>
+  }
+</div>

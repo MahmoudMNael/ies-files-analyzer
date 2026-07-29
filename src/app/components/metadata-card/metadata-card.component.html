@@ -1,0 +1,50 @@
+@if (iesFile(); as file) {
+  <div class="border border-red-200 rounded-lg p-6">
+    <div class="flex items-center gap-2 mb-5">
+      <svg class="w-5 h-5 text-red-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <h2 class="text-lg font-semibold text-gray-900">IES File Metadata &amp; Variables</h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div>
+        <p class="text-xs text-gray-500 uppercase tracking-wide font-medium mb-1">Manufacturer</p>
+        <p class="text-sm font-semibold text-gray-900">{{ file.metadata['MANUFAC'] || 'N/A' }}</p>
+      </div>
+      <div>
+        <p class="text-xs text-gray-500 uppercase tracking-wide font-medium mb-1">Luminaire</p>
+        <p class="text-sm font-semibold text-gray-900">{{ file.metadata['LUMINAIRE'] || 'N/A' }}</p>
+      </div>
+      <div>
+        <p class="text-xs text-gray-500 uppercase tracking-wide font-medium mb-1">Catalog Number</p>
+        <p class="text-sm font-semibold text-gray-900">{{ file.metadata['LUMCAT'] || 'N/A' }}</p>
+      </div>
+      <div>
+        <p class="text-xs text-gray-500 uppercase tracking-wide font-medium mb-1">Input Power</p>
+        <p class="text-sm font-semibold text-red-800">{{ file.ballastData.inputWatts }} W</p>
+      </div>
+    </div>
+
+    <div class="h-px bg-gray-200 my-4"></div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div>
+        <p class="text-xs text-gray-500 uppercase tracking-wide font-medium mb-1">Test Lab</p>
+        <p class="text-sm font-semibold text-gray-900">{{ file.metadata['TESTLAB'] || 'N/A' }}</p>
+      </div>
+      <div>
+        <p class="text-xs text-gray-500 uppercase tracking-wide font-medium mb-1">Test Date</p>
+        <p class="text-sm font-semibold text-gray-900">{{ file.metadata['ISSUEDATE'] || file.metadata['DATE'] || 'N/A' }}</p>
+      </div>
+          <div>
+            <p class="text-xs text-gray-500 uppercase tracking-wide font-medium mb-1">Total Lumens</p>
+            <p class="text-sm font-semibold text-gray-900">{{ totalLumens() !== null ? (totalLumens() | number:'1.0-0') + ' lm' : 'N/A' }}</p>
+          </div>
+          <div>
+            <p class="text-xs text-gray-500 uppercase tracking-wide font-medium mb-1">Efficacy</p>
+            <p class="text-sm font-semibold text-gray-900">{{ efficacy() !== null ? (efficacy() | number:'1.1-1') + ' lm/W' : 'N/A' }}</p>
+          </div>
+    </div>
+  </div>
+}

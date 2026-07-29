@@ -1,12 +1,31 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { CPlaneMetricsComponent } from './components/c-plane-metrics/c-plane-metrics.component';
+import { CandelaMatrixComponent } from './components/candela-matrix/candela-matrix.component';
+import { FileUploadComponent } from './components/file-upload/file-upload.component';
+import { HorizontalAngleSelectorComponent } from './components/horizontal-angle-selector/horizontal-angle-selector.component';
+import { MetadataCardComponent } from './components/metadata-card/metadata-card.component';
+import { PolarChartComponent } from './components/polar-chart/polar-chart.component';
+import { SymmetryInterpretationComponent } from './components/symmetry-interpretation/symmetry-interpretation.component';
+import { AppFooterComponent } from './components/app-footer/app-footer.component';
+import { IesStore } from './stores/ies.store';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [
+    FileUploadComponent,
+    MetadataCardComponent,
+    HorizontalAngleSelectorComponent,
+    CPlaneMetricsComponent,
+    SymmetryInterpretationComponent,
+    PolarChartComponent,
+    CandelaMatrixComponent,
+    AppFooterComponent,
+  ],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class App {
-  protected readonly title = signal('ies-analyzer');
+  private readonly store = inject(IesStore);
+
+  protected readonly hasFile = computed(() => this.store.iesFile() !== null);
 }
