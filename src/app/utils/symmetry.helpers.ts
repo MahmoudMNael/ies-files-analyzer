@@ -21,7 +21,7 @@ export function calculateSymmetry(iesFile: IesFile | null, selectedAngle: number
   if (idx < 0 || oppIdx < 0) {
     return {
       detected: true,
-      description: 'No opposite plane available. Assuming axial symmetry by default.',
+      description: 'No opposite plane available. Assuming quarter symmetry by default.',
     };
   }
 

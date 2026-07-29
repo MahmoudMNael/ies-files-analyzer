@@ -9,7 +9,7 @@
   @if (result(); as r) {
     <div class="border-l-4 border-red-300 pl-4 py-2">
       <p class="text-sm text-gray-700">
-        <span class="font-semibold">{{ r.detected ? 'Axial Symmetry Detected.' : 'No Symmetry Detected.' }}</span>
+        <span class="font-semibold">{{ r.detected ? (r.description.includes('quarter') ? 'Quarter Symmetry.' : 'Axial Symmetry Detected.') : 'No Symmetry Detected.' }}</span>
         {{ r.detected ? r.description.split('. ').slice(1).join('. ') : r.description }}
       </p>
     </div>
