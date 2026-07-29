@@ -1,4 +1,4 @@
-  <div class="border border-red-200 rounded-lg p-6 mb-6">
+<div class="border border-red-200 rounded-lg p-6 mb-6">
   <div class="flex items-center gap-2 mb-4">
     <svg class="w-5 h-5 text-red-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="9" stroke-width="2" fill="none" />
@@ -28,7 +28,21 @@
           stroke="#e5e7eb"
           stroke-width="1"
         />
-        <text [attr.x]="cx() + circle.r + 4" [attr.y]="cy() + 4" class="text-[9px] fill-gray-400">
+        <line
+          [attr.x1]="cx() + circle.r"
+          [attr.y1]="cy()"
+          [attr.x2]="circle.labelX"
+          [attr.y2]="circle.labelY"
+          stroke="#d1d5db"
+          stroke-width="0.5"
+          stroke-dasharray="2,2"
+        />
+        <text
+          [attr.x]="circle.labelX"
+          [attr.y]="circle.labelY + 12"
+          text-anchor="middle"
+          class="text-[8px] fill-gray-400"
+        >
           {{ circle.label }}
         </text>
       }

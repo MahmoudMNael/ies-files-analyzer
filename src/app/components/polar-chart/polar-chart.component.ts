@@ -10,6 +10,8 @@ import {
 interface GridCircle {
   r: number;
   label: string;
+  labelX: number;
+  labelY: number;
 }
 
 interface RadialLine {
@@ -32,6 +34,7 @@ export class PolarChartComponent {
 
   private readonly _chartSize = 300;
   private readonly _padding = 40;
+  private readonly _bottomSpace = 24;
 
   protected readonly selectedAngle = this.store.selectedHorizontalAngle;
   protected readonly activeCandela = this.store.activeCandelaData;
@@ -40,8 +43,9 @@ export class PolarChartComponent {
   protected readonly verticalAngles = computed(() => this.store.iesFile()?.verticalAngles ?? []);
 
   protected readonly viewBox = computed(() => {
-    const size = this._chartSize + this._padding * 2;
-    return `0 0 ${size} ${size}`;
+    const w = this._chartSize + this._padding * 2;
+    const h = this._chartSize + this._padding * 2 + this._bottomSpace;
+    return `0 0 ${w} ${h}`;
   });
 
   protected readonly cx = computed(() => this._chartSize / 2 + this._padding);
@@ -49,9 +53,17 @@ export class PolarChartComponent {
 
   protected readonly maxCandela = computed(() => calculateChartMaxCandela(this.activeCandela()));
 
-  protected readonly gridCircles = computed((): GridCircle[] =>
-    calculateGridCircles(this.maxCandela(), this._chartSize / 2),
-  );
+  protected readonly gridCircles = computed((): GridCircle[] => {
+    const circles = calculateGridCircles(this.maxCandela(), this._chartSize / 2);
+    const bottomY = this.cy() + this._chartSize / 2;
+    const labelY = bottomY + this._bottomSpace - 4;
+    return circles.map((c) => ({
+      r: c.r,
+      label: c.label,
+      labelX: this.cx() + c.r,
+      labelY,
+    }));
+  });
 
   protected readonly radialLines = computed((): RadialLine[] =>
     calculateRadialLines(this._chartSize / 2, this.cx(), this.cy()),
