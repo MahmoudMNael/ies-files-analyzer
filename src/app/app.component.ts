@@ -6,7 +6,6 @@ import { HorizontalAngleSelectorComponent } from './components/horizontal-angle-
 import { MetadataCardComponent } from './components/metadata-card/metadata-card.component';
 import { PolarChartComponent } from './components/polar-chart/polar-chart.component';
 import { SymmetryInterpretationComponent } from './components/symmetry-interpretation/symmetry-interpretation.component';
-import { AppFooterComponent } from './components/app-footer/app-footer.component';
 import { IesStore } from './stores/ies.store';
 
 @Component({
@@ -19,7 +18,6 @@ import { IesStore } from './stores/ies.store';
     SymmetryInterpretationComponent,
     PolarChartComponent,
     CandelaMatrixComponent,
-    AppFooterComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
