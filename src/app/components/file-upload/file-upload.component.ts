@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, input, signal } from '@angular/core';
 import { IesParserService } from '../../services/ies-parser.service';
 import { IesStore } from '../../stores/ies.store';
 
@@ -9,6 +9,8 @@ import { IesStore } from '../../stores/ies.store';
   styleUrl: './file-upload.component.css',
 })
 export class FileUploadComponent {
+  readonly compact = input(false);
+
   private readonly parser = inject(IesParserService);
   private readonly store = inject(IesStore);
 

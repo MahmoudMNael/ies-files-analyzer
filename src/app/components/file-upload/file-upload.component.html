@@ -1,5 +1,8 @@
 <div
-  class="upload-zone border-2 border-dashed border-red-200 rounded-lg bg-red-50/30 p-12 mb-6 text-center cursor-pointer transition-colors hover:border-red-400 hover:bg-red-50"
+  class="upload-zone border-2 border-dashed border-red-200 rounded-lg bg-red-50/30 text-center cursor-pointer transition-colors hover:border-red-400 hover:bg-red-50"
+  [class.p-12]="!compact()"
+  [class.mb-6]="!compact()"
+  [class.p-6]="compact()"
   [class.border-red-400]="isDragOver()"
   [class.bg-red-50]="isDragOver()"
   (dragover)="onDragOver($event)"
@@ -12,8 +15,13 @@
   (keydown.space)="fileInput.click()"
   aria-label="Upload IES file">
   <div class="flex flex-col items-center gap-3">
-    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
-      <svg class="w-6 h-6 text-red-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div
+      class="bg-red-100 rounded-lg flex items-center justify-center"
+      [class.w-12]="!compact()"
+      [class.h-12]="!compact()"
+      [class.w-10]="compact()"
+      [class.h-10]="compact()">
+      <svg class="w-6 h-6 text-red-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
       </svg>
     </div>

@@ -12,6 +12,39 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Embed in an iframe
+
+The compact analyzer is at `/embed` (no app header). It starts with file upload only. After a file is chosen, upload is hidden and the iframe shows C-plane selection, active metrics, and the polar curve. Metadata, symmetry, candela matrix, and export are omitted. Any parent origin can display it; files stay inside the iframe.
+
+```html
+<iframe
+  src="https://YOUR_HOST/embed"
+  title="IES Horizontal Distribution Analyzer"
+  width="100%"
+  height="960"
+  loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"
+  sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"
+></iframe>
+```
+
+Local development:
+
+```html
+<iframe
+  src="http://localhost:4200/embed"
+  title="IES Horizontal Distribution Analyzer"
+  width="100%"
+  height="960"
+  sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"
+></iframe>
+```
+
+- `title` is required for accessibility.
+- `sandbox` is optional extra lockdown. `allow-scripts` is required for Angular to run; `allow-same-origin` keeps the iframe on its real origin; `allow-forms` supports the file input; `allow-downloads` supports PDF/PNG export.
+- Parent and iframe must use the same protocol (HTTPS→HTTPS). An HTTPS parent cannot load an HTTP iframe.
+- Do not send `X-Frame-Options: DENY` / `SAMEORIGIN` or CSP `frame-ancestors 'none'` on the analyzer host, or the iframe will be blocked. To restrict who may embed later, set `Content-Security-Policy: frame-ancestors https://trusted-parent.example` on the analyzer origin.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
